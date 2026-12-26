@@ -1,0 +1,246 @@
+{
+  "dataset": "MultiPosture (Zenodo 14230872)",
+  "doi": "10.5281/zenodo.14230872",
+  "license": "CC-BY-4.0",
+  "csv_md5": "7efbc94d653acf32eefecec3ff26d6c6",
+  "total_rows": 4794,
+  "usable_rows": 4794,
+  "total_columns": 102,
+  "missing_values": 0,
+  "exact_duplicates": 0,
+  "num_subjects": 13,
+  "num_upper_classes": 5,
+  "num_lower_classes": 7,
+  "upper_class_distribution": {
+    "TUP": 1615,
+    "TLF": 1897,
+    "TLB": 442,
+    "TLL": 420,
+    "TLR": 420
+  },
+  "lower_class_distribution": {
+    "LAP": 1153,
+    "LWA": 1030,
+    "LCS": 631,
+    "LCL": 609,
+    "LCR": 571,
+    "LLR": 419,
+    "LLL": 381
+  },
+  "split_counts": {
+    "train": 3684,
+    "val": 570,
+    "test": 540
+  },
+  "split_subjects": {
+    "train": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      11
+    ],
+    "val": [
+      7,
+      10
+    ],
+    "test": [
+      12,
+      13
+    ]
+  },
+  "per_subject": [
+    {
+      "subject": 1,
+      "total": 540,
+      "TUP": 203,
+      "TLF": 163,
+      "TLB": 54,
+      "TLL": 60,
+      "TLR": 60,
+      "split": "train"
+    },
+    {
+      "subject": 2,
+      "total": 450,
+      "TUP": 236,
+      "TLF": 142,
+      "TLB": 12,
+      "TLL": 30,
+      "TLR": 30,
+      "split": "train"
+    },
+    {
+      "subject": 3,
+      "total": 480,
+      "TUP": 169,
+      "TLF": 240,
+      "TLB": 11,
+      "TLL": 30,
+      "TLR": 30,
+      "split": "train"
+    },
+    {
+      "subject": 4,
+      "total": 480,
+      "TUP": 168,
+      "TLF": 205,
+      "TLB": 47,
+      "TLL": 30,
+      "TLR": 30,
+      "split": "train"
+    },
+    {
+      "subject": 5,
+      "total": 444,
+      "TUP": 141,
+      "TLF": 243,
+      "TLB": 0,
+      "TLL": 30,
+      "TLR": 30,
+      "split": "train"
+    },
+    {
+      "subject": 6,
+      "total": 480,
+      "TUP": 131,
+      "TLF": 279,
+      "TLB": 10,
+      "TLL": 30,
+      "TLR": 30,
+      "split": "train"
+    },
+    {
+      "subject": 7,
+      "total": 300,
+      "TUP": 50,
+      "TLF": 144,
+      "TLB": 46,
+      "TLL": 30,
+      "TLR": 30,
+      "split": "val"
+    },
+    {
+      "subject": 8,
+      "total": 270,
+      "TUP": 61,
+      "TLF": 148,
+      "TLB": 1,
+      "TLL": 30,
+      "TLR": 30,
+      "split": "train"
+    },
+    {
+      "subject": 9,
+      "total": 270,
+      "TUP": 107,
+      "TLF": 62,
+      "TLB": 41,
+      "TLL": 30,
+      "TLR": 30,
+      "split": "train"
+    },
+    {
+      "subject": 10,
+      "total": 270,
+      "TUP": 95,
+      "TLF": 38,
+      "TLB": 77,
+      "TLL": 30,
+      "TLR": 30,
+      "split": "val"
+    },
+    {
+      "subject": 11,
+      "total": 270,
+      "TUP": 108,
+      "TLF": 94,
+      "TLB": 8,
+      "TLL": 30,
+      "TLR": 30,
+      "split": "train"
+    },
+    {
+      "subject": 12,
+      "total": 270,
+      "TUP": 91,
+      "TLF": 60,
+      "TLB": 59,
+      "TLL": 30,
+      "TLR": 30,
+      "split": "test"
+    },
+    {
+      "subject": 13,
+      "total": 270,
+      "TUP": 55,
+      "TLF": 79,
+      "TLB": 76,
+      "TLL": 30,
+      "TLR": 30,
+      "split": "test"
+    }
+  ],
+  "observed_biases": {
+    "upright_shoulder_roll_mean_deg": 9.59,
+    "upright_shoulder_roll_std_deg": 2.78,
+    "upright_hip_roll_mean_deg": 2.07,
+    "upright_hip_roll_std_deg": 5.24
+  },
+  "class_geometry_means": {
+    "TUP": {
+      "trunk_sagittal_deg": 0.67,
+      "trunk_lateral_deg": 3.11,
+      "trunk_total_tilt_deg": 6.34,
+      "head_forward_ratio": -0.653,
+      "head_pitch_deg": 70.65,
+      "shoulder_roll_deg": 9.59,
+      "ear_shoulder_ratio": 0.226,
+      "neck_torso_align_cos": 0.334
+    },
+    "TLF": {
+      "trunk_sagittal_deg": 28.09,
+      "trunk_lateral_deg": 3.74,
+      "trunk_total_tilt_deg": 28.35,
+      "head_forward_ratio": -0.684,
+      "head_pitch_deg": 80.49,
+      "shoulder_roll_deg": 8.0,
+      "ear_shoulder_ratio": 0.144,
+      "neck_torso_align_cos": 0.59
+    },
+    "TLB": {
+      "trunk_sagittal_deg": -17.11,
+      "trunk_lateral_deg": 2.25,
+      "trunk_total_tilt_deg": 17.64,
+      "head_forward_ratio": -0.581,
+      "head_pitch_deg": 67.23,
+      "shoulder_roll_deg": 10.05,
+      "ear_shoulder_ratio": 0.229,
+      "neck_torso_align_cos": 0.095
+    },
+    "TLL": {
+      "trunk_sagittal_deg": 5.44,
+      "trunk_lateral_deg": 36.72,
+      "trunk_total_tilt_deg": 39.68,
+      "head_forward_ratio": -0.57,
+      "head_pitch_deg": 75.49,
+      "shoulder_roll_deg": 29.2,
+      "ear_shoulder_ratio": 0.173,
+      "neck_torso_align_cos": 0.32
+    },
+    "TLR": {
+      "trunk_sagittal_deg": 7.02,
+      "trunk_lateral_deg": -31.24,
+      "trunk_total_tilt_deg": 34.69,
+      "head_forward_ratio": -0.571,
+      "head_pitch_deg": 78.8,
+      "shoulder_roll_deg": -8.75,
+      "ear_shoulder_ratio": 0.149,
+      "neck_torso_align_cos": 0.357
+    }
+  }
+}
