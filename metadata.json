@@ -1,6 +1,0 @@
-{
-  "name": "ErgoVision",
-  "description": "Real-time sitting posture detection and ergonomic awareness platform built by students of Army Public School Bhopal (Class XII AI 417, 2026–27).",
-  "requestFramePermissions": ["camera"],
-  "majorCapabilities": []
-}
