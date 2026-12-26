@@ -36,8 +36,12 @@ export default defineConfig(() => {
       },
     },
     server: {
+      allowedHosts: ['ergo-vision-ai.onrender.com', '.onrender.com'],
       hmr: process.env.DISABLE_HMR !== 'true',
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
+    },
+    preview: {
+      allowedHosts: ['ergo-vision-ai.onrender.com', '.onrender.com'],
     },
   };
 });
