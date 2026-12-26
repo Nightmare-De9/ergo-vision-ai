@@ -5,7 +5,7 @@
 
 *A student-built AI project exploring real-time sitting posture awareness using MediaPipe Pose and a custom-trained neural network.*
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-ErgoVision-E84B1B?style=for-the-badge)](https://ergovision-ai-alnj.onrender.com/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-ErgoVisionE84B1B?style=for-the-badge)](https://ergo-vision-ai.onrender.com)
 [![MediaPipe](https://img.shields.io/badge/MediaPipe-Pose-111111?style=for-the-badge)](https://developers.google.com/mediapipe)
 [![TensorFlow Lite](https://img.shields.io/badge/TensorFlow_Lite-On--device_AI-FF6F00?style=for-the-badge)](https://www.tensorflow.org/lite)
 [![CBSE AI](https://img.shields.io/badge/CBSE-AI_417-1B6B46?style=for-the-badge)](#-academic-project)
@@ -138,7 +138,7 @@ Raw pixel images are never used during training. MultiPosture supplies hip-cente
 
 ## 🚀 Live Demo
 
-**Reference URL:** https://ergovision-ai-alnj.onrender.com/
+**Reference URL:** [https://ergo-vision-ai.onrender.com/](https://ergo-vision-ai.onrender.com)
 
 ## 💻 Run Locally
 
@@ -171,7 +171,6 @@ python ml/evaluate.py                   # Verify Keras == TFLite == JSON parity
 - `MODEL_REPORT.md` — v2 architecture, hyperparameters, metrics, jitter benchmark, CV, and error analysis
 - `TECHNICAL_REPORT.md` — Frontend architecture, CV pipeline, parity, and exports
 - `PRIVACY.md` — Detailed privacy policy covering camera, forms, analytics, cookies, and storage
-- `DEVELOPERS_GUIDE.pdf` — Complete A–Z offline developer guide saved inside the project root (not linked on the live site)
 
 ## 🔐 Privacy and Responsible Use
 
