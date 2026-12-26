@@ -1,0 +1,854 @@
+{
+  "model_name": "ergovision_upper_mlp_v2",
+  "architecture": {
+    "layers": [
+      {
+        "type": "Input",
+        "shape": [
+          34
+        ]
+      },
+      {
+        "type": "Dense",
+        "units": 96,
+        "activation": "relu",
+        "l2": 0.0001
+      },
+      {
+        "type": "Dropout",
+        "rate": 0.25
+      },
+      {
+        "type": "Dense",
+        "units": 48,
+        "activation": "relu",
+        "l2": 0.0001
+      },
+      {
+        "type": "Dropout",
+        "rate": 0.2
+      },
+      {
+        "type": "Dense",
+        "units": 24,
+        "activation": "relu",
+        "l2": 0.0001
+      },
+      {
+        "type": "Dense",
+        "units": 5,
+        "activation": "softmax"
+      }
+    ],
+    "total_params": 9317,
+    "optimizer": "Adam (initial lr=0.0012, ReduceLROnPlateau)",
+    "loss": "categorical_crossentropy (label_smoothing=0.03)",
+    "augmentation": "horizontal mirror + Gaussian 3D jitter (sigma=0.008)",
+    "batch_size": 64,
+    "epochs_trained": 68,
+    "early_stopping_patience": 12,
+    "seed": 42
+  },
+  "artifacts": {
+    "keras_bytes": 147279,
+    "tflite_bytes": 40072,
+    "browser_json_bytes": 205709
+  },
+  "classes": [
+    "TUP",
+    "TLF",
+    "TLB",
+    "TLL",
+    "TLR"
+  ],
+  "class_labels": {
+    "TUP": "Upright",
+    "TLF": "Forward lean",
+    "TLB": "Backward lean",
+    "TLL": "Left lean",
+    "TLR": "Right lean"
+  },
+  "feature_names": [
+    "nose_x",
+    "nose_y",
+    "nose_z",
+    "left_ear_x",
+    "left_ear_y",
+    "left_ear_z",
+    "right_ear_x",
+    "right_ear_y",
+    "right_ear_z",
+    "left_shoulder_x",
+    "left_shoulder_y",
+    "left_shoulder_z",
+    "right_shoulder_x",
+    "right_shoulder_y",
+    "right_shoulder_z",
+    "left_hip_x",
+    "left_hip_y",
+    "left_hip_z",
+    "right_hip_x",
+    "right_hip_y",
+    "right_hip_z",
+    "trunk_sagittal_norm",
+    "trunk_lateral_norm",
+    "trunk_total_tilt_norm",
+    "head_forward_ratio",
+    "head_lateral_ratio",
+    "head_vertical_ratio",
+    "shoulder_roll_norm",
+    "ear_shoulder_ratio",
+    "head_pitch_norm",
+    "head_roll_norm",
+    "shoulder_yaw_norm",
+    "shoulder_width_ratio",
+    "neck_torso_align_cos"
+  ],
+  "geo_feature_names": [
+    "trunk_sagittal_norm",
+    "trunk_lateral_norm",
+    "trunk_total_tilt_norm",
+    "head_forward_ratio",
+    "head_lateral_ratio",
+    "head_vertical_ratio",
+    "shoulder_roll_norm",
+    "ear_shoulder_ratio",
+    "head_pitch_norm",
+    "head_roll_norm",
+    "shoulder_yaw_norm",
+    "shoulder_width_ratio",
+    "neck_torso_align_cos"
+  ],
+  "split": {
+    "strategy": "subject-independent group split (zero person overlap)",
+    "train_subjects": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      11
+    ],
+    "val_subjects": [
+      7,
+      10
+    ],
+    "test_subjects": [
+      12,
+      13
+    ],
+    "train_samples_raw": 3684,
+    "train_samples_augmented": 14736,
+    "val_samples": 570,
+    "test_samples": 540,
+    "leakage_check_passed": true
+  },
+  "metrics": {
+    "train_raw": {
+      "accuracy": 0.9938,
+      "precision_macro": 0.9846,
+      "recall_macro": 0.9966,
+      "f1_macro": 0.9904,
+      "f1_weighted": 0.9938,
+      "roc_auc_macro_ovr": 0.9999,
+      "roc_auc_per_class": {
+        "TUP": 0.9997,
+        "TLF": 0.9999,
+        "TLB": 0.9998,
+        "TLL": 1.0,
+        "TLR": 1.0
+      },
+      "per_class": {
+        "TUP": {
+          "precision": 0.9962,
+          "recall": 0.9864,
+          "f1": 0.9913,
+          "support": 1324
+        },
+        "TLF": {
+          "precision": 0.9975,
+          "recall": 0.9968,
+          "f1": 0.9971,
+          "support": 1576
+        },
+        "TLB": {
+          "precision": 0.9293,
+          "recall": 1.0,
+          "f1": 0.9634,
+          "support": 184
+        },
+        "TLL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 300
+        },
+        "TLR": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 300
+        }
+      },
+      "confusion_matrix": [
+        [
+          1306,
+          4,
+          14,
+          0,
+          0
+        ],
+        [
+          5,
+          1571,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          184,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          300,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          300
+        ]
+      ]
+    },
+    "val": {
+      "accuracy": 0.9789,
+      "precision_macro": 0.9821,
+      "recall_macro": 0.9827,
+      "f1_macro": 0.9822,
+      "f1_weighted": 0.9789,
+      "roc_auc_macro_ovr": 0.9995,
+      "roc_auc_per_class": {
+        "TUP": 0.9986,
+        "TLF": 0.9997,
+        "TLB": 0.9991,
+        "TLL": 1.0,
+        "TLR": 1.0
+      },
+      "per_class": {
+        "TUP": {
+          "precision": 0.9784,
+          "recall": 0.9379,
+          "f1": 0.9577,
+          "support": 145
+        },
+        "TLF": {
+          "precision": 0.9945,
+          "recall": 1.0,
+          "f1": 0.9973,
+          "support": 182
+        },
+        "TLB": {
+          "precision": 0.9375,
+          "recall": 0.9756,
+          "f1": 0.9562,
+          "support": 123
+        },
+        "TLL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 60
+        },
+        "TLR": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 60
+        }
+      },
+      "confusion_matrix": [
+        [
+          136,
+          1,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          182,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          120,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          60,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          60
+        ]
+      ]
+    },
+    "test": {
+      "accuracy": 0.9833,
+      "precision_macro": 0.9874,
+      "recall_macro": 0.9779,
+      "f1_macro": 0.9823,
+      "f1_weighted": 0.9832,
+      "roc_auc_macro_ovr": 0.9998,
+      "roc_auc_per_class": {
+        "TUP": 0.9993,
+        "TLF": 0.9999,
+        "TLB": 1.0,
+        "TLL": 1.0,
+        "TLR": 0.9997
+      },
+      "per_class": {
+        "TUP": {
+          "precision": 0.966,
+          "recall": 0.9726,
+          "f1": 0.9693,
+          "support": 146
+        },
+        "TLF": {
+          "precision": 0.9858,
+          "recall": 1.0,
+          "f1": 0.9929,
+          "support": 139
+        },
+        "TLB": {
+          "precision": 0.9854,
+          "recall": 1.0,
+          "f1": 0.9926,
+          "support": 135
+        },
+        "TLL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 60
+        },
+        "TLR": {
+          "precision": 1.0,
+          "recall": 0.9167,
+          "f1": 0.9565,
+          "support": 60
+        }
+      },
+      "confusion_matrix": [
+        [
+          142,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          139,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          135,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          60,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          55
+        ]
+      ]
+    }
+  },
+  "robustness_noisy_test": {
+    "noise_sigma_meters": 0.02,
+    "logistic_regression": 0.9148,
+    "random_forest": 0.9407,
+    "mlp_v1_mirror_only": 0.9204,
+    "ergovision_mlp_v2": 0.9463
+  },
+  "baselines_test": {
+    "logistic_regression": {
+      "accuracy": 0.9815,
+      "precision_macro": 0.9861,
+      "recall_macro": 0.9745,
+      "f1_macro": 0.9798,
+      "roc_auc_macro_ovr": 0.9997
+    },
+    "random_forest": {
+      "accuracy": 0.987,
+      "precision_macro": 0.9908,
+      "recall_macro": 0.9767,
+      "f1_macro": 0.9829,
+      "roc_auc_macro_ovr": 0.9999
+    },
+    "mlp_v1_baseline": {
+      "accuracy": 0.9889,
+      "precision_macro": 0.9914,
+      "recall_macro": 0.9898,
+      "f1_macro": 0.9905,
+      "roc_auc_macro_ovr": 0.9999
+    },
+    "ergovision_mlp_v2": {
+      "accuracy": 0.9833,
+      "precision_macro": 0.9874,
+      "recall_macro": 0.9779,
+      "f1_macro": 0.9823,
+      "roc_auc_macro_ovr": 0.9998
+    }
+  },
+  "group_kfold_cv": {
+    "n_splits": 5,
+    "folds": [
+      {
+        "fold": 1,
+        "test_subjects": [
+          1,
+          11
+        ],
+        "samples": 810,
+        "accuracy": 0.9716,
+        "f1_macro": 0.9648
+      },
+      {
+        "fold": 2,
+        "test_subjects": [
+          6,
+          7,
+          8
+        ],
+        "samples": 1050,
+        "accuracy": 0.9752,
+        "f1_macro": 0.9588
+      },
+      {
+        "fold": 3,
+        "test_subjects": [
+          4,
+          10,
+          13
+        ],
+        "samples": 1020,
+        "accuracy": 0.9755,
+        "f1_macro": 0.9804
+      },
+      {
+        "fold": 4,
+        "test_subjects": [
+          3,
+          9,
+          12
+        ],
+        "samples": 1020,
+        "accuracy": 0.9814,
+        "f1_macro": 0.9779
+      },
+      {
+        "fold": 5,
+        "test_subjects": [
+          2,
+          5
+        ],
+        "samples": 894,
+        "accuracy": 0.9855,
+        "f1_macro": 0.98
+      }
+    ],
+    "accuracy_mean": 0.9778,
+    "accuracy_std": 0.005,
+    "f1_macro_mean": 0.9724,
+    "f1_macro_std": 0.0089
+  },
+  "training_history": {
+    "accuracy": [
+      0.82838,
+      0.94055,
+      0.95379,
+      0.96017,
+      0.96593,
+      0.96722,
+      0.96946,
+      0.96906,
+      0.9734,
+      0.97387,
+      0.97442,
+      0.97537,
+      0.97503,
+      0.97652,
+      0.97686,
+      0.9774,
+      0.9774,
+      0.97862,
+      0.97666,
+      0.97795,
+      0.97754,
+      0.97835,
+      0.97747,
+      0.97801,
+      0.98005,
+      0.98134,
+      0.98222,
+      0.98236,
+      0.98202,
+      0.98303,
+      0.98331,
+      0.98229,
+      0.98303,
+      0.98276,
+      0.98297,
+      0.98398,
+      0.98398,
+      0.98514,
+      0.9846,
+      0.98487,
+      0.98439,
+      0.98548,
+      0.98527,
+      0.98493,
+      0.98514,
+      0.9848,
+      0.98487,
+      0.9846,
+      0.98582,
+      0.98521,
+      0.98609,
+      0.98507,
+      0.98663,
+      0.98663,
+      0.98643,
+      0.98609,
+      0.98527,
+      0.98507,
+      0.98622,
+      0.9869,
+      0.98582,
+      0.98683,
+      0.98616,
+      0.98609,
+      0.98629,
+      0.98656,
+      0.98683,
+      0.98629
+    ],
+    "loss": [
+      0.53734,
+      0.28997,
+      0.26198,
+      0.24638,
+      0.23661,
+      0.23021,
+      0.22636,
+      0.22436,
+      0.21689,
+      0.21498,
+      0.21241,
+      0.2109,
+      0.2109,
+      0.20553,
+      0.20569,
+      0.2039,
+      0.20243,
+      0.19943,
+      0.20308,
+      0.1997,
+      0.19976,
+      0.19657,
+      0.19723,
+      0.19679,
+      0.19258,
+      0.19066,
+      0.18943,
+      0.18815,
+      0.18897,
+      0.18767,
+      0.18748,
+      0.18806,
+      0.18648,
+      0.18558,
+      0.18654,
+      0.18443,
+      0.18314,
+      0.18293,
+      0.18436,
+      0.18345,
+      0.18236,
+      0.18249,
+      0.18195,
+      0.18177,
+      0.1813,
+      0.18111,
+      0.1812,
+      0.18255,
+      0.18095,
+      0.18132,
+      0.18051,
+      0.18128,
+      0.18004,
+      0.18029,
+      0.18084,
+      0.17946,
+      0.18202,
+      0.18009,
+      0.18061,
+      0.17984,
+      0.17984,
+      0.1792,
+      0.18005,
+      0.1808,
+      0.17971,
+      0.17945,
+      0.17969,
+      0.18049
+    ],
+    "val_accuracy": [
+      0.91053,
+      0.93158,
+      0.91053,
+      0.94035,
+      0.93158,
+      0.93684,
+      0.95088,
+      0.94912,
+      0.94912,
+      0.95614,
+      0.94737,
+      0.97193,
+      0.94561,
+      0.95263,
+      0.97193,
+      0.97018,
+      0.97193,
+      0.9614,
+      0.97018,
+      0.96842,
+      0.96316,
+      0.96842,
+      0.97193,
+      0.95965,
+      0.97544,
+      0.97368,
+      0.97719,
+      0.97895,
+      0.97895,
+      0.9807,
+      0.97368,
+      0.96842,
+      0.97544,
+      0.97368,
+      0.97368,
+      0.97719,
+      0.97719,
+      0.97368,
+      0.97368,
+      0.97719,
+      0.97719,
+      0.97895,
+      0.97719,
+      0.97719,
+      0.97544,
+      0.97895,
+      0.9807,
+      0.97895,
+      0.9807,
+      0.9807,
+      0.9807,
+      0.97895,
+      0.9807,
+      0.9807,
+      0.9807,
+      0.97895,
+      0.97895,
+      0.9807,
+      0.9807,
+      0.9807,
+      0.97895,
+      0.97895,
+      0.98246,
+      0.9807,
+      0.97895,
+      0.9807,
+      0.9807,
+      0.97895
+    ],
+    "val_loss": [
+      0.3386,
+      0.28405,
+      0.30753,
+      0.26174,
+      0.2671,
+      0.26157,
+      0.25941,
+      0.25329,
+      0.24748,
+      0.25203,
+      0.24858,
+      0.22392,
+      0.25245,
+      0.26083,
+      0.22228,
+      0.22522,
+      0.22482,
+      0.23619,
+      0.21859,
+      0.236,
+      0.23499,
+      0.22786,
+      0.21864,
+      0.24066,
+      0.21529,
+      0.2185,
+      0.21062,
+      0.20563,
+      0.21045,
+      0.2036,
+      0.21315,
+      0.22609,
+      0.21053,
+      0.20966,
+      0.20834,
+      0.20577,
+      0.20674,
+      0.21054,
+      0.21099,
+      0.21013,
+      0.2058,
+      0.20336,
+      0.20763,
+      0.20665,
+      0.20647,
+      0.20475,
+      0.20353,
+      0.20703,
+      0.20392,
+      0.20063,
+      0.20112,
+      0.20608,
+      0.19989,
+      0.20275,
+      0.20234,
+      0.19908,
+      0.20156,
+      0.20167,
+      0.20345,
+      0.2021,
+      0.20102,
+      0.20189,
+      0.20133,
+      0.20214,
+      0.20035,
+      0.20484,
+      0.2038,
+      0.20417
+    ],
+    "learning_rate": [
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0012,
+      0.0006,
+      0.0006,
+      0.0006,
+      0.0006,
+      0.0006,
+      0.0006,
+      0.0006,
+      0.0006,
+      0.0006,
+      0.0006,
+      0.0006,
+      0.0003,
+      0.0003,
+      0.0003,
+      0.0003,
+      0.0003,
+      0.00015,
+      0.00015,
+      0.00015,
+      0.00015,
+      0.00015,
+      0.00015,
+      0.00015,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001
+    ]
+  }
+}
